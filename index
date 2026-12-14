@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2b">
+<title>معنویت و اخلاق | تحقیق فصل هفتم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --green: #087b50;
+    --dark: #052d22;
+    --deep: #031c17;
+    --light: #effff5;
+    --red: #d72d3d;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,.085);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--deep);
+    color: white;
+    overflow: hidden;
+    height: 100dvh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(ellipse at 15% 20%, #087b5040, transparent 45%),
+        radial-gradient(ellipse at 85% 80%, #d72d3d25, transparent 40%),
+        linear-gradient(135deg,#031c17,#063c2c,#031c17);
+    background-size: 180% 180%;
+    animation: bgMove 16s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .16;
+    pointer-events: none;
+    z-index: -3;
+    animation: float 13s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    width: 250px;
+    height: 250px;
+    background: #00d58a;
+    top: 5%;
+    right: -80px;
+}
+
+.orb.two {
+    width: 220px;
+    height: 220px;
+    background: #e72e4b;
+    bottom: 0;
+    left: -70px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    to { transform: translate(35px,-35px) scale(1.15); }
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #c4ffdf;
+    border-radius: 50%;
+    opacity: .4;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from { transform: translateY(105vh); opacity: 0; }
+    15% { opacity: .45; }
+    85% { opacity: .3; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* TOP BAR */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 66px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+    background: linear-gradient(to bottom,rgba(0,0,0,.25),transparent);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #d7ffe7;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #42bd87;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #65e7a8;
+}
+
+.slide-count {
+    color: #b7d9c7;
+    font-size: 12px;
+    direction: ltr;
+}
+
+/* PROGRESS */
+
+.progress {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    right: 0;
+    height: 3px;
+    width: 100%;
+    background: #ffffff15;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg,#d72d3d,#ffffff,#00d58a);
+    transition: width .5s ease;
+}
+
+/* SLIDES */
+
+.presentation {
+    height: 100dvh;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 8% 105px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(.99);
+    transition:
+        opacity .45s ease,
+        transform .45s ease,
+        visibility .45s;
+    overflow-y: auto;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+}
+
+.content {
+    width: min(950px,100%);
+    margin: auto;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    border: 1px solid #64d8a044;
+    background: #0c80502c;
+    border-radius: 50px;
+    color: #91edbb;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #48d994;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #48d994;
+}
+
+h1,h2,h3,p {
+    line-height: 2;
+}
+
+h1 {
+    font-size: clamp(29px,5.5vw,58px);
+    font-weight: 900;
+    line-height: 1.8;
+}
+
+h2 {
+    font-size: clamp(24px,4vw,39px);
+    font-weight: 800;
+    margin-bottom: 23px;
+    color: #effff5;
+}
+
+h2 span {
+    color: #6de5a8;
+}
+
+.description {
+    font-size: clamp(13px,1.65vw,17px);
+    line-height: 2.45;
+    color: #d1e8dc;
+    font-weight: 400;
+}
+
+.green-line {
+    width: 75px;
+    height: 4px;
+    border-radius: 5px;
+    background: linear-gradient(90deg,#d72d3d,#ffffff,#19bd79);
+    margin: 12px 0 24px;
+}
+
+/* COVER */
+
+.cover {
+    text-align: center;
+}
+
+.cover-image {
+    width: min(340px,75%);
+    height: min(215px,27vh);
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid #ffffff50;
+    box-shadow: 0 15px 50px #00000055;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.cover h1 {
+    background: linear-gradient(120deg,#ffffff,#a5f5c5,#ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cover h1 .red {
+    color: #ff7581;
+    -webkit-text-fill-color: #ff7581;
+}
+
+.cover-subtitle {
+    font-size: clamp(14px,2vw,19px);
+    color: #c2e9d2;
+    margin: 5px 0 18px;
+}
+
+.author {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 1px solid #7ae2a66b;
+    border-radius: 50px;
+    background: #ffffff0b;
+    color: #a6f2c5;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* GLASS CARDS */
+
+.glass {
+    background: linear-gradient(135deg,#ffffff13,#ffffff05);
+    border: 1px solid #ffffff1a;
+    border-radius: 23px;
+    padding: clamp(20px,4vw,35px);
+    box-shadow: 0 15px 50px #00000020;
+    backdrop-filter: blur(10px);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 18px;
+    background: #ffffff0a;
+    border: 1px solid #ffffff15;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #4cd79780;
+    background: #0d9c6320;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    background: #14a56b26;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #8df0b9;
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 2.2;
+    color: #c9ded2;
+}
+
+.highlight {
+    border-right: 3px solid #3cdb91;
+    padding: 12px 17px;
+    margin-top: 22px;
+    background: #20b77b13;
+    border-radius: 8px 0 0 8px;
+    color: #e1ffed;
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* TIMELINE */
+
+.timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.time-card {
+    border-radius: 20px;
+    padding: 24px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff1b;
+}
+
+.time-card.before {
+    border-top: 3px solid #e65d68;
+}
+
+.time-card.after {
+    border-top: 3px solid #48d994;
+}
+
+.time-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.time-card p {
+    font-size: 13px;
+    line-height: 2.35;
+    color: #d1e5d9;
+}
+
+/* VALUES */
+
+.values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.value {
+    padding: 10px 17px;
+    border-radius: 30px;
+    border: 1px solid #5bdc9a50;
+    background: #0b965a20;
+    color: #b5f6d0;
+    font-size: 13px;
+}
+
+/* END */
+
+.end-slide {
+    text-align: center;
+}
+
+.end-symbol {
+    font-size: 65px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px #2ce28d60);
+}
+
+.end-slide h1 {
+    color: #a9f3c8;
+}
+
+.end-slide p {
+    font-size: 17px;
+    color: #d5ecdf;
+    margin-top: 15px;
+}
+
+.end-author {
+    margin-top: 35px;
+    color: #f38a96;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: fixed;
+    z-index: 40;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 0 15px;
+}
+
+.nav-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: #ffffff13;
+    border: 1px solid #ffffff28;
+    color: white;
+    font-size: 19px;
+    transition: .25s;
+}
+
+.nav-btn:hover {
+    background: #0e9c63;
+    transform: scale(1.06);
+}
+
+.nav-btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 20px;
+    background: #ffffff45;
+    transition: .3s;
+}
+
+.dot.active {
+    width: 23px;
+    background: #63e3a0;
+}
+
+.hint {
+    position: fixed;
+    bottom: 82px;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #ffffff65;
+    z-index: 10;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    .slide {
+        padding: 78px 6% 110px;
+        align-items: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card p {
+        font-size: 11px;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .time-card {
+        padding: 17px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .cover-image {
+        height: 180px;
+    }
+
+    .topbar {
+        height: 55px;
+    }
+}
+
+@media(max-height:650px) {
+    .slide {
+        padding-top: 65px;
+        padding-bottom: 95px;
+    }
+
+    .cover-image {
+        height: 125px;
+        margin-bottom: 8px;
+    }
+
+    .cover .tag {
+        margin-bottom: 5px;
+    }
+
+    .cover h1 {
+        font-size: 30px;
+    }
+
+    .glass {
+        padding: 18px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="particles" id="particles"></div>
+
+<div class="progress">
+    <div class="progress-fill" id="progress"></div>
+</div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">✦</div>
+        <span>پژوهش و اندیشه</span>
+    </div>
+    <div class="slide-count" id="counter">01 / 08</div>
+</header>
+
+<main class="presentation">
+
+<!-- SLIDE 1 -->
+
+<section class="slide active">
+<div class="content cover">
+
+    <span class="tag">پروژه پژوهشی • کتاب صعود چهل‌ساله</span>
+
+    <img
+        class="cover-image"
+        src="https://cdn.imgurl.ir/uploads/v174415_.png"
+        alt="تصویر جلد تحقیق"
+    >
+
+    <h1>
+        تحقیق درباره فصل هفتم
+        <br>
+        <span class="red">معنویت و اخلاق</span>
+    </h1>
+
+    <p class="cover-subtitle">
+        معنویت و اخلاق در جمهوری اسلامی ایران
+    </p>
+
+    <div class="author">
+        ساخته شده توسط یلدا شیرازی
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش اول • آشنایی با موضوع</span>
+
+    <h2>مقدمه؛ <span>معنویت و اخلاق</span></h2>
+
+    <div class="green-line"></div>
+
+    <div class="glass">
+        <p class="description">
+            معنویت و اخلاق از مهم‌ترین بخش‌های زندگی انسان و از پایه‌های پیشرفت هر جامعه هستند.
+            پیشرفت یک کشور فقط به داشتن کارخانه‌های بزرگ، ساختمان‌های پیشرفته، پول و امکانات مادی بستگی ندارد؛
+            بلکه ارزش‌های اخلاقی، ایمان، کمک به دیگران و توجه به مسائل دینی نیز در پیشرفت آن نقش مهمی دارند.
+            <br><br>
+            در فصل هفتم کتاب صعود چهل‌ساله، موضوع معنویت و اخلاق در جمهوری اسلامی ایران بررسی شده است.
+            در این فصل به تغییرات فرهنگی و مذهبی جامعه پس از انقلاب اسلامی و اهمیت حفظ ارزش‌های اخلاقی و دینی پرداخته می‌شود.
+        </p>
+    </div>
+
+    <div class="highlight">
+        پیشرفت واقعی تنها پیشرفت مادی نیست؛ رشد اخلاقی و فرهنگی نیز اهمیت دارد.
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش دوم • نگاهی به تاریخ</span>
+
+    <h2>معنویت در دوران <span>قبل و بعد از انقلاب</span></h2>
+
+    <div class="green-line"></div>
+
+    <div class="timeline">
+
+        <div class="time-card before">
+            <h3>◉ دوران پیش از انقلاب</h3>
+            <p>
+                در دوران حکومت پهلوی، بسیاری از فعالیت‌های فرهنگی و مذهبی با محدودیت روبه‌رو بودند.
+                با وجود اینکه مردم ایران به باورهای دینی علاقه داشتند، حکومت توجه کافی به گسترش فرهنگ اسلامی نداشت
+                و در بعضی زمینه‌ها از فرهنگ کشورهای غربی پیروی می‌کرد.
+            </p>
+        </div>
+
+        <div class="time-card after">
+            <h3>✦ دوران پس از انقلاب</h3>
+            <p>
+                پس از پیروزی انقلاب اسلامی، توجه به مسائل دینی و معنوی بیشتر شد.
+                برگزاری مراسم مذهبی، نمازهای جماعت، مراسم ماه رمضان، جشن‌های دینی و برنامه‌های فرهنگی گسترش پیدا کرد.
+                همچنین مردم فرصت بیشتری برای شرکت در فعالیت‌های مذهبی و اجتماعی پیدا کردند.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        یکی از نکات مهم این تغییرات، بیشتر شدن حضور مردم، به‌ویژه جوانان، در برنامه‌های دینی و فرهنگی بود.
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش سوم • ارزش‌های انسانی</span>
+
+    <h2>اهمیت <span>معنویت در جامعه</span></h2>
+
+    <div class="green-line"></div>
+
+    <p class="description">
+        معنویت باعث می‌شود انسان در زندگی خود هدف داشته باشد و به ارزش‌هایی مانند صداقت، مهربانی، عدالت،
+        احترام به دیگران و کمک به افراد نیازمند توجه کند.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">♡</div>
+            <h3>مهربانی</h3>
+            <p>رفتار خوب و محبت با دیگران و کمک به افراد نیازمند.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚖</div>
+            <h3>عدالت</h3>
+            <p>رعایت حق دیگران و دوری از بی‌عدالتی.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✧</div>
+            <h3>صداقت</h3>
+            <p>راستگویی و دوری از دروغ در زندگی روزمره.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">♧</div>
+            <h3>احترام</h3>
+            <p>احترام گذاشتن به خانواده، دوستان و افراد جامعه.</p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        معنویت فقط به انجام عبادت محدود نمی‌شود؛ رفتار درست با خانواده، دوستان، همسایگان و دیگر افراد جامعه نیز بخشی از اخلاق و معنویت است.
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش چهارم • آینده‌سازان کشور</span>
+
+    <h2>نقش جوانان در <span>گسترش فرهنگ دینی</span></h2>
+
+    <div class="green-line"></div>
+
+    <div class="glass">
+        <p class="description">
+            جوانان نقش مهمی در آینده هر کشور دارند. اگر جوانان با ارزش‌های اخلاقی و دینی آشنا باشند،
+            می‌توانند در ساختن جامعه‌ای بهتر تأثیرگذار باشند.
+            <br><br>
+            شرکت در فعالیت‌های فرهنگی، برنامه‌های مذهبی، کارهای داوطلبانه و کمک به افراد نیازمند
+            از نمونه‌های مشارکت جوانان در جامعه است.
+            <br><br>
+            البته گسترش معنویت تنها با برگزاری مراسم امکان‌پذیر نیست؛ بلکه باید ارزش‌های اخلاقی
+            در رفتار روزانه افراد نیز دیده شود.
+            <br><br>
+            برای نمونه، راستگویی، مسئولیت‌پذیری، احترام به پدر و مادر و رعایت حقوق دیگران
+            از نشانه‌های اخلاق خوب هستند.
+        </p>
+    </div>
+
+    <div class="values">
+        <span class="value">راستگویی</span>
+        <span class="value">مسئولیت‌پذیری</span>
+        <span class="value">احترام به والدین</span>
+        <span class="value">کمک به دیگران</span>
+        <span class="value">کار داوطلبانه</span>
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش پنجم • مشکلات و راهکارها</span>
+
+    <h2>چالش‌های <span>اخلاقی و فرهنگی</span></h2>
+
+    <div class="green-line"></div>
+
+    <p class="description">
+        با وجود گسترش فعالیت‌های مذهبی و فرهنگی، جامعه همچنان با مشکلاتی روبه‌رو است.
+        مسائلی مانند دروغ‌گویی، فساد، بی‌عدالتی، مصرف‌گرایی و تأثیر برخی الگوهای فرهنگی نامناسب
+        می‌توانند به اخلاق جامعه آسیب بزنند.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">!</div>
+            <h3>مشکلات اخلاقی</h3>
+            <p>دروغ‌گویی، فساد، بی‌عدالتی و مصرف‌گرایی.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⌂</div>
+            <h3>نقش خانواده</h3>
+            <p>آموزش رفتار درست و الگو بودن بزرگ‌ترها.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">▤</div>
+            <h3>نقش مدرسه و رسانه</h3>
+            <p>آموزش درست و گسترش فرهنگ اخلاقی.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✦</div>
+            <h3>راهکارها</h3>
+            <p>فراهم کردن زمینه فعالیت‌های مفید برای جوانان.</p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        اخلاق خوب تنها با حرف زدن به وجود نمی‌آید؛ هر فرد باید در رفتار خودش به آن پایبند باشد.
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 7 -->
+
+<section class="slide">
+<div class="content">
+
+    <span class="tag">بخش ششم • جمع‌بندی پژوهش</span>
+
+    <h2><span>نتیجه‌گیری</span></h2>
+
+    <div class="green-line"></div>
+
+    <div class="glass">
+        <p class="description">
+            در پایان می‌توان گفت معنویت و اخلاق از پایه‌های مهم پیشرفت یک کشور هستند.
+            همان‌طور که پیشرفت علمی و اقتصادی اهمیت دارد، رشد اخلاقی و فرهنگی مردم نیز بسیار مهم است.
+            <br><br>
+            پیام اصلی این فصل را می‌توان در توجه به ارزش‌های دینی، تقویت رفتارهای اخلاقی و گسترش فعالیت‌های فرهنگی خلاصه کرد.
+            برای داشتن جامعه‌ای بهتر، همه افراد باید از خودشان شروع کنند و با راستگویی، مهربانی،
+            مسئولیت‌پذیری و کمک به دیگران در پیشرفت کشور نقش داشته باشند.
+        </p>
+    </div>
+
+    <div class="highlight">
+        به نظر من، یک جامعه زمانی به پیشرفت واقعی می‌رسد که در کنار پیشرفت مادی، از نظر اخلاقی و فرهنگی نیز رشد کند.
+    </div>
+
+    <div class="values">
+        <span class="value">علم و دانش</span>
+        <span class="value">اخلاق</span>
+        <span class="value">فرهنگ</span>
+        <span class="value">معنویت</span>
+        <span class="value">مسئولیت‌پذیری</span>
+    </div>
+
+</div>
+</section>
+
+<!-- SLIDE 8 -->
+
+<section class="slide">
+<div class="content end-slide">
+
+    <div class="end-symbol">✦</div>
+
+    <span class="tag">پایان ارائه</span>
+
+    <h1>ممنون از همراهیتون</h1>
+
+    <p>
+        از اینکه تا پایان این ارائه همراه من بودید،
+        سپاسگزارم.
+    </p>
+
+    <div class="green-line" style="margin:25px auto"></div>
+
+    <div class="end-author">
+        دوستدار شما<br>
+        یلدا شیرازی ♡
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<div class="hint">
+    برای جابه‌جایی از فلش‌ها یا لمس صفحه استفاده کنید
+</div>
+
+<nav class="navigation">
+
+    <button class="nav-btn" id="next" aria-label="اسلاید بعدی">
+        ❮
+    </button>
+
+    <div class="dots" id="dots"></div>
+
+    <button class="nav-btn" id="prev" aria-label="اسلاید قبلی">
+        ❯
+    </button>
+
+</nav>
+
+<script>
+/* PARTICLES - LIGHTWEIGHT */
+
+const particleBox = document.getElementById('particles');
+
+for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (12 + Math.random() * 15) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.opacity = .15 + Math.random() * .3;
+    particleBox.appendChild(p);
+}
+
+/* SLIDE SYSTEM */
+
+const slides = [...document.querySelectorAll('.slide')];
+const dotsBox = document.getElementById('dots');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+
+let current = 0;
+
+slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.addEventListener('click', () => showSlide(i));
+    dotsBox.appendChild(dot);
+});
+
+const dots = [...dotsBox.children];
+
+function showSlide(index) {
+
+    current = Math.max(0, Math.min(index, slides.length - 1));
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+    });
+
+    counter.textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(slides.length).padStart(2, '0');
+
+    progress.style.width =
+        ((current + 1) / slides.length * 100) + '%';
+
+    document.getElementById('prev').disabled =
+        current === slides.length - 1;
+
+    document.getElementById('next').disabled =
+        current === 0;
+}
+
+/* BUTTONS */
+
+document.getElementById('next').onclick = () => {
+    showSlide(current + 1);
+};
+
+document.getElementById('prev').onclick = () => {
+    showSlide(current - 1);
+};
+
+/* KEYBOARD */
+
+document.addEventListener('keydown', e => {
+
+    if (
+        e.key === 'ArrowLeft' ||
+        e.key === 'ArrowDown' ||
+        e.key === ' '
+    ) {
+        e.preventDefault();
+        showSlide(current + 1);
+    }
+
+    if (
+        e.key === 'ArrowRight' ||
+        e.key === 'ArrowUp'
+    ) {
+        e.preventDefault();
+        showSlide(current - 1);
+    }
+
+    if (e.key === 'Home') showSlide(0);
+
+    if (e.key === 'End') showSlide(slides.length - 1);
+});
+
+/* TOUCH SWIPE */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+}, {passive:true});
+
+document.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+
+    const diff = touchStartX - touchEndX;
+
+    if (Math.abs(diff) > 65) {
+        if (diff > 0) showSlide(current + 1);
+        else showSlide(current - 1);
+    }
+}, {passive:true});
+
+showSlide(0);
+</script>
+
+</body>
+</html>
